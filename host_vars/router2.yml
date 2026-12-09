@@ -1,3 +1,8 @@
 interfaces:
   - { name: GigabitEthernet0/0/0, description: "To Router3 Gi0/0/1", ip: 192.168.100.42, mask: 255.255.255.252 }
   - { name: GigabitEthernet0/0/1, description: "To Router1 Gi0/0/1", ip: 192.168.100.45, mask: 255.255.255.252 }
+loopbacks: [192.168.100.25, 192.168.100.26, 192.168.100.27]
+eigrp_networks:
+  - { net: 192.168.100.40, wild: 0.0.0.3 }
+  - { net: 192.168.100.44, wild: 0.0.0.3 }
+  - { net: 192.168.100.24, wild: 0.0.0.7 }
