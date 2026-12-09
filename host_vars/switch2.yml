@@ -1,0 +1,5 @@
+interfaces:
+  - { name: GigabitEthernet1/0/22, description: "Trunk to Switch1 Gi1/0/22" }
+  - { name: Vlan1, description: "Management", ip: 192.168.100.5, mask: 255.255.255.240 }
+trunk_ports:
+  - GigabitEthernet1/0/22

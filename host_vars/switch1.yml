@@ -1,0 +1,10 @@
+interfaces:
+  - { name: GigabitEthernet1/0/1,  description: "Access to Laptop" }
+  - { name: GigabitEthernet1/0/22, description: "Trunk to Switch2 Gi1/0/22" }
+  - { name: GigabitEthernet1/0/23, description: "Trunk to Router3 Gi0/0/0" }
+  - { name: GigabitEthernet1/0/24, description: "Trunk to Router1 Gi0/0/0" }
+  - { name: Vlan1, description: "Management", ip: 192.168.100.4, mask: 255.255.255.240 }
+trunk_ports:
+  - GigabitEthernet1/0/22
+  - GigabitEthernet1/0/23
+  - GigabitEthernet1/0/24

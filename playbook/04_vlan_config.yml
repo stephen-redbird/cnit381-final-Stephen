@@ -1,0 +1,29 @@
+---
+- name: Configure VLANs and trunks
+  hosts: switches
+  gather_facts: no
+
+  tasks:
+    - name: Create VLANs
+      cisco.ios.ios_config:
+        parents: "vlan {{ item.id }}"
+        lines:
+          - "name {{ item.name }}"
+      loop: "{{ vlans }}"
+
+    - name: Configure trunk ports
+      cisco.ios.ios_config:
+        parents: "interface {{ item }}"
+        lines:
+          - switchport mode trunk
+          - switchport trunk native vlan 1
+          - switchport trunk allowed vlan 1,10,20,30
+      loop: "{{ trunk_ports }}"
+
+    - name: Laptop access port (SW1 only)
+      cisco.ios.ios_config:
+        parents: interface GigabitEthernet1/0/1
+        lines:
+          - switchport mode access
+          - switchport access vlan 1
+      when: inventory_hostname == 'switch1'

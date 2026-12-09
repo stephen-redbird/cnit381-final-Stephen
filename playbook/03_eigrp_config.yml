@@ -1,0 +1,23 @@
+---
+- name: Configure loopbacks and EIGRP
+  hosts: routers
+  gather_facts: no
+
+  tasks:
+    - name: Create loopbacks
+      cisco.ios.ios_config:
+        parents: "interface Loopback{{ idx + 1 }}"
+        lines:
+          - "description {{ inventory_hostname | capitalize }} loopback {{ idx + 1 }}"
+          - "ip address {{ item }} 255.255.255.255"
+      loop: "{{ loopbacks }}"
+      loop_control:
+        index_var: idx
+
+    - name: EIGRP AS 100
+      cisco.ios.ios_config:
+        parents: router eigrp 100
+        lines:
+          - "network {{ item.net }} {{ item.wild }}"
+          - no auto-summary
+      loop: "{{ eigrp_networks }}"

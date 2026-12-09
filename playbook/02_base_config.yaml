@@ -1,0 +1,17 @@
+--- 
+- name: Test Connectivity and Add Loopback to Routers 
+  hosts: routers switches
+  gather_facts: 
+  
+  tasks: 
+    - name: Set hostname
+      ios_config: 
+        lines: 
+          - "hostname {{inventory_hostname | capitalize}}"
+          - "banner login ^Authorized access only - CNIT 441^"
+
+    - name: interface descriptions and IPs
+      ios_config:
+        parents: "interface {{ item.name }}"
+          interface{router[]}
+  

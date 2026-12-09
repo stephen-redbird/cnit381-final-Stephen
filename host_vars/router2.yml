@@ -1,0 +1,3 @@
+interfaces:
+  - { name: GigabitEthernet0/0/0, description: "To Router3 Gi0/0/1", ip: 192.168.100.42, mask: 255.255.255.252 }
+  - { name: GigabitEthernet0/0/1, description: "To Router1 Gi0/0/1", ip: 192.168.100.45, mask: 255.255.255.252 }

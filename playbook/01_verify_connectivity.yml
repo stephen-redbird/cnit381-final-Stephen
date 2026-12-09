@@ -1,0 +1,13 @@
+--- 
+- name: Test Connectivity and Add Loopback to Routers 
+  hosts: routers switches 
+  
+  tasks: 
+    - name: Test connection and show version 
+      ios_command: 
+        commands: show version 
+      register: version_output 
+
+    - name: Display version summary 
+      debug: 
+        msg: "Router {{ inventory_hostname }} version: {{ version_output.stdout_lines[0][0:50] }}" 
