@@ -1,17 +1,43 @@
---- 
-- name: Test Connectivity and Add Loopback to Routers 
-  hosts: routers switches
-  gather_facts: 
-  
-  tasks: 
-    - name: Set hostname
-      ios_config: 
-        lines: 
-          - "hostname {{inventory_hostname | capitalize}}"
-          - "banner login ^Authorized access only - CNIT 441^"
+---
+- name: Base configuration (hostname, banner, interfaces)
+  hosts: routers:switches
+  gather_facts: no
 
-    - name: interface descriptions and IPs
-      ios_config:
+  tasks:
+    - name: Set hostname
+      cisco.ios.ios_config:
+        lines:
+          - "hostname {{ inventory_hostname | capitalize }}"
+
+    - name: Set login banner
+      cisco.ios.ios_banner:
+        banner: login
+        text: "Authorized access only - CNIT 381"
+        state: present
+
+    - name: Interface descriptions
+      cisco.ios.ios_config:
         parents: "interface {{ item.name }}"
-          interface{router[]}
+        lines:
+          - "description {{ item.description }}"
+      loop: "{{ interfaces }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    - name: Interface IP addresses
+      cisco.ios.ios_config:
+        parents: "interface {{ item.name }}"
+        lines:
+          - "ip address {{ item.ip }} {{ item.mask }}"
+          - no shutdown
+      loop: "{{ interfaces }}"
+      loop_control:
+        label: "{{ item.name }}"
+      when: item.ip is defined
+
+    - name: Switch default gateway
+      cisco.ios.ios_config:
+        lines:
+          - "ip default-gateway {{ default_gateway }}"
+      when: "'switches' in group_names"
   
