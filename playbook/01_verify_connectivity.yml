@@ -1,13 +1,14 @@
---- 
-- name: Test Connectivity and Add Loopback to Routers 
-  hosts: routers switches 
-  
-  tasks: 
-    - name: Test connection and show version 
-      ios_command: 
-        commands: show version 
-      register: version_output 
+---
+- name: Verify connectivity to all five devices
+  hosts: routers:switches
+  gather_facts: no
 
-    - name: Display version summary 
-      debug: 
-        msg: "Router {{ inventory_hostname }} version: {{ version_output.stdout_lines[0][0:50] }}" 
+  tasks:
+    - name: Log in and run show version
+      cisco.ios.ios_command:
+        commands: show version
+      register: version_output
+
+    - name: Display version summary
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} reachable - {{ version_output.stdout_lines[0][0] }}"
