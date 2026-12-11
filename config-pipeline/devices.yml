@@ -3,7 +3,7 @@ devices:
     interfaces:
       - { name: GigabitEthernet0/0/0, description: "To SW1 Gi1/0/24 (Users)", ip: 192.168.100.3,  mask: 255.255.255.240 }
       - { name: GigabitEthernet0/0/1, description: "To Router2 Gi0/0/1",       ip: 192.168.100.46, mask: 255.255.255.252 }
-      - { name: Loopback1, description: "Router1 loopback 1", ip: 192.168.100.18, mask: 255.255.255.255 }
+      - { name: Loopback1, description: "Router1 loopback 1", ip: 192.168.100.17, mask: 255.255.255.255 }
       - { name: Loopback2, description: "Router1 loopback 2", ip: 192.168.100.18, mask: 255.255.255.255 }
       - { name: Loopback3, description: "Router1 loopback 3", ip: 192.168.100.19, mask: 255.255.255.255 }
   - name: Router2
@@ -22,7 +22,7 @@ devices:
       - { name: Loopback3, description: "Router3 loopback 3", ip: 192.168.100.35, mask: 255.255.255.255 }
   - name: Switch1
     interfaces:
-      - { name: Vlan1, description: "Management", ip: 192.168.100.3, mask: 255.255.255.240 }
+      - { name: Vlan1, description: "Management", ip: 192.168.100.4, mask: 255.255.255.240 }
   - name: Switch2
     interfaces:
       - { name: Vlan1, description: "Management", ip: 192.168.100.5, mask: 255.255.255.240 }
