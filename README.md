@@ -26,3 +26,6 @@ Restconf-get.py - python3 restconf-get.py
 
 Loopback1-put.json - curl -k -i -u cisco:cisco -X PUT -H "Content-Type: application/yang-data+json" -H "Accept: application/yang-data+json" -d @restconf/loopback1-put.json https://192.168.100.4/restconf/data/ietf-interfaces:interfaces/interface=Loopback1
 //is used to create a loopback on SW1 using at /32 address.
+
+config-pipeline - start docker, commit changes
+// automatically audits new git commits to check them for duplicate and incorrect ips.
